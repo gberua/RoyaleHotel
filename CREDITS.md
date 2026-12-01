@@ -63,3 +63,16 @@ or an identifiable face.
 | kobuleti-adjara-highlands-didachara.jpg | Didachara — green meadows of highland Adjara | [Nika Natchkebia](https://www.pexels.com/@nnatchk/) | [Pexels](https://www.pexels.com/photo/idyllic-rural-landscape-of-didachara-georgia-38781036/) |
 
 Downloaded 2026-11-06.
+
+## Tour photos from Wikimedia Commons
+
+Shown on the Tours page. CC BY-SA licences require crediting the author and naming the licence.
+
+| File | Description | Author | Licence | Source |
+|---|---|---|---|---|
+| tours/okatse-canyon-walkway.jpg | Okatse Canyon walkway from above | Paata vardanashvili | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Okatse11.jpg) |
+| tours/okatse-canyon-06.jpg | Okatse Canyon viewing platform | Paata vardanashvili | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Okatse_06.jpg) |
+| tours/okatse-canyon-05.jpg | Okatse Canyon hanging path | Paata vardanashvili | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Okatse_05.jpg) |
+| tours/prometheus-cave.jpg | Prometheus Cave stalagmites | Jon Gudorf Photography | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Prometheus_cave,_Georgia.jpg) |
+| tours/prometheus-cave-kumistavi.jpg | Prometheus Cave hall | Alexey Komarov | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kumistavi_cave_2023-08-25-5.jpg) |
+| tours/prometheus-cave-16.jpg | Prometheus Cave stalactites | Paata vardanashvili | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Prometheus_Cave_16.jpg) |

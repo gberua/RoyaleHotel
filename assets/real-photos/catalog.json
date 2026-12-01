@@ -27,7 +27,7 @@
     "palasi2/0L9A7013.jpg.jpg": {
       "name": "royal-palace-entrance-facade",
       "category": "exterior",
-      "gallery": 1,
+      "gallery": 32,
       "alt": {
         "ka": "სასტუმრო Royal Palace-ის ფასადი, შესასვლელი და RP ემბლემა",
         "en": "Front of the Royal Palace hotel with the entrance and the RP emblem",
@@ -82,7 +82,7 @@
         "ru": "Стандартный двухместный номер: двуспальная кровать с полотенцами и халатами"
       },
       "roomType": "standard-double",
-      "roomOrder": 0
+      "roomOrder": 3
     },
     "palasi 3/DJI_20261117141856_0810_D.jpg.jpg": {
       "name": "kobuleti-coast-beach-aerial",
@@ -108,7 +108,7 @@
         "ru": "Стандартный двухместный номер: кровать, телевизор и выход на балкон"
       },
       "roomType": "standard-double",
-      "roomOrder": 1
+      "roomOrder": 4
     },
     "palasi2/0L9A7005.jpg.jpg": {
       "name": "hotel-curved-balconies",
@@ -138,7 +138,7 @@
         "ru": "Стандартный двухместный номер: стол с чайником, телевизор и кровать у окна"
       },
       "roomType": "standard-double",
-      "roomOrder": 2
+      "roomOrder": 1
     },
     "palasi2/0L9A6965.jpg.jpg": {
       "name": "balcony-view-trees-town",
@@ -152,20 +152,16 @@
     },
     "royal palace/0L9A7147.jpg.jpg": {
       "name": "standard-double-bed-linen",
-      "category": "room",
-      "gallery": 12,
+      "category": "unsorted",
       "alt": {
         "ka": "ორადგილიანი საწოლი სუფთა თეთრეულით, პირსახოცებითა და ხალათებით",
         "en": "Double bed with fresh linen, towels and bathrobes",
         "ru": "Двуспальная кровать со свежим бельём, полотенцами и халатами"
-      },
-      "roomType": "standard-double",
-      "roomOrder": 3
+      }
     },
     "palasi 3/DJI_20261117141629_0799_D.jpg.jpg": {
       "name": "hotel-beside-park-aerial",
-      "category": "exterior",
-      "gallery": 13,
+      "category": "unsorted",
       "alt": {
         "ka": "სასტუმრო პარკის გვერდით, ხედი ზემოდან",
         "en": "The hotel beside the park, from above",
@@ -192,7 +188,7 @@
         "ru": "Письменный стол, зеркало в полный рост и телевизор в номере"
       },
       "roomType": "standard-double",
-      "roomOrder": 4
+      "roomOrder": 2
     },
     "palasi 3/DJI_20261117141542_0796_D.jpg.jpg": {
       "name": "kobuleti-mountains-plain",
@@ -246,8 +242,7 @@
     },
     "palasi2/0L9A7010.jpg.jpg": {
       "name": "hotel-facade-balconies",
-      "category": "exterior",
-      "gallery": 21,
+      "category": "unsorted",
       "alt": {
         "ka": "სასტუმროს ფასადი აივნებით ყველა სართულზე, ხედი ქუჩიდან",
         "en": "Hotel façade with balconies on every floor, seen from the street",
@@ -504,6 +499,87 @@
         "ru": "Подсвеченная крепость Рабат в Ахалцихе вечером"
       }
     },
+    "tours/martvili-canyon.png": {
+      "name": "tour-martvili-canyon",
+      "category": "unsorted",
+      "alt": {
+        "ka": "მარტვილის კანიონი: ფირუზისფერი მდინარე მაღალ კლდეებს შორის",
+        "en": "Martvili Canyon: a turquoise river between high rock walls",
+        "ru": "Мартвильский каньон: бирюзовая река между высокими скалами"
+      }
+    },
+    "tours/martvili-canyon-boat.png": {
+      "name": "tour-martvili-canyon-boat",
+      "category": "unsorted",
+      "alt": {
+        "ka": "ნავით გასეირნება მარტვილის კანიონში, მწვანით დაფარულ კლდეებს შორის",
+        "en": "Boat ride through Martvili Canyon between green-covered cliffs",
+        "ru": "Прогулка на лодке по Мартвильскому каньону среди покрытых зеленью скал"
+      }
+    },
+    "tours/martvili-canyon-waterfalls.png": {
+      "name": "tour-martvili-canyon-waterfalls",
+      "category": "unsorted",
+      "alt": {
+        "ka": "მარტვილის კანიონის ჩანჩქერები და ფირუზისფერი წყალი ზემოდან",
+        "en": "Waterfalls and turquoise water in Martvili Canyon, seen from above",
+        "ru": "Водопады и бирюзовая вода Мартвильского каньона, вид сверху"
+      }
+    },
+    "tours/okatse-canyon-walkway.jpg": {
+      "name": "tour-okatse-canyon-walkway",
+      "category": "unsorted",
+      "alt": {
+        "ka": "ოკაცეს კანიონი ზემოდან: კლდეზე დაკიდებული ბილიკი შემოდგომის ტყესა და მდინარეს ზემოთ",
+        "en": "Okatse Canyon from above: the walkway hanging off the cliff over the autumn forest and river",
+        "ru": "Каньон Окаце сверху: подвесная тропа на скале над осенним лесом и рекой"
+      }
+    },
+    "tours/okatse-canyon-06.jpg": {
+      "name": "tour-okatse-canyon-viewing-platform",
+      "category": "unsorted",
+      "alt": {
+        "ka": "ოკაცეს კანიონის ხედის მოედანი და კიბეები მწვანე ხეობის თავზე",
+        "en": "Okatse Canyon viewing platform and steps above the green gorge",
+        "ru": "Смотровая площадка и лестницы каньона Окаце над зелёным ущельем"
+      }
+    },
+    "tours/okatse-canyon-05.jpg": {
+      "name": "tour-okatse-canyon-hanging-path",
+      "category": "unsorted",
+      "alt": {
+        "ka": "ოკაცეს კანიონის დაკიდებული ბილიკი კლდის კიდეზე, ტყით დაფარული ხეობის თავზე",
+        "en": "Okatse Canyon's hanging path along the cliff edge above the forested gorge",
+        "ru": "Подвесная тропа каньона Окаце вдоль края скалы над лесистым ущельем"
+      }
+    },
+    "tours/prometheus-cave.jpg": {
+      "name": "tour-prometheus-cave",
+      "category": "unsorted",
+      "alt": {
+        "ka": "პრომეთეს მღვიმე: სტალაგმიტები ფერადად განათებულ დარბაზში",
+        "en": "Prometheus Cave: stalagmites in a hall lit in colour",
+        "ru": "Пещера Прометея: сталагмиты в зале с цветной подсветкой"
+      }
+    },
+    "tours/prometheus-cave-kumistavi.jpg": {
+      "name": "tour-prometheus-cave-hall",
+      "category": "unsorted",
+      "alt": {
+        "ka": "პრომეთეს მღვიმის ფართო დარბაზი სტალაქტიტებით",
+        "en": "A wide hall of Prometheus Cave with stalactites",
+        "ru": "Просторный зал пещеры Прометея со сталактитами"
+      }
+    },
+    "tours/prometheus-cave-16.jpg": {
+      "name": "tour-prometheus-cave-columns",
+      "category": "unsorted",
+      "alt": {
+        "ka": "სტალაქტიტები და სტალაგმიტები პრომეთეს მღვიმეში",
+        "en": "Stalactites and stalagmites in Prometheus Cave",
+        "ru": "Сталактиты и сталагмиты в пещере Прометея"
+      }
+    },
     "royal palace/royal-palace-lobby-reception.png": {
       "name": "royal-palace-lobby-reception",
       "category": "lobby",
@@ -545,12 +621,14 @@
     "royal palace/double-bed-towels-bathrobes.png": {
       "name": "double-bed-towels-bathrobes",
       "category": "room",
-      "gallery": 32,
+      "gallery": 1,
       "alt": {
         "ka": "ორადგილიანი საწოლი თეთრი თეთრეულით, პირსახოცებითა და ხალათებით",
         "en": "Double bed with white linen, towels and bathrobes",
         "ru": "Двуспальная кровать с белым бельём, полотенцами и халатами"
-      }
+      },
+      "roomType": "standard-double",
+      "roomOrder": 0
     }
   }
 }

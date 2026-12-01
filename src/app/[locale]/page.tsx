@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import {
   getApprovedReviews, getFromPrices, getGallery, getHeroImages, getHeroMobileImage, getHotelAmenities, getMediaByCategory, getPage, getRoomTypes, getSettings,
 } from "@/lib/data";
+import { preferReal } from "@/lib/prefer-real";
 import { tr } from "@/lib/i18n-content";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { hotelSchema } from "@/lib/schema";
@@ -141,7 +142,7 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="reveal relative min-h-[22rem] overflow-hidden rounded-[var(--radius-card)] lg:min-h-0">
-          <Picture image={poolImgs[1] ?? poolImgs[0]} locale={locale} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <Picture image={preferReal(poolImgs[1], poolImgs[0])} locale={locale} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
       </>
