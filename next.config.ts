@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { oldHostRedirects } from "./src/lib/host-redirect";
+import { SITE_URL } from "./src/lib/site-url";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -25,9 +27,11 @@ const nextConfig: NextConfig = {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
-  // the suite's address before the hotel name was corrected to "Royal Palace"
   async redirects() {
     return [
+      // the old Vercel address → royalpalacehotel.ge (everything except /api)
+      ...oldHostRedirects(SITE_URL),
+      // the suite's address before the hotel name was corrected to "Royal Palace"
       { source: "/rooms/royale-suite", destination: "/rooms/royal-suite", permanent: true },
       { source: "/:locale(ka|en|ru)/rooms/royale-suite", destination: "/:locale/rooms/royal-suite", permanent: true },
     ];

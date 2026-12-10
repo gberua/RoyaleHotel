@@ -8,6 +8,7 @@ import { settingsSchema } from "@/lib/settings-schema";
 import { SETTINGS_SECTIONS } from "@/lib/admin/settings-fields";
 import { updateRatesFromNbg } from "@/lib/currency/nbg";
 import { refreshSite } from "@/lib/revalidate";
+import { isWebLink } from "@/lib/site-url";
 
 export async function saveSettings(_p: ActionResult, form: FormData): Promise<ActionResult> {
   return staffAction("settings", async (user) => {
@@ -42,6 +43,8 @@ export async function saveSettings(_p: ActionResult, form: FormData): Promise<Ac
       if (patch.telegramEnabled && !patch.telegramChatId) fieldErrors.telegramChatId = "required";
     }
     for (const k of ["email", "bookingEmail"]) if (k in patch && patch[k] && !z.email().safeParse(patch[k]).success) fieldErrors[k] = "invalid_format";
+    // a link without https:// would be saved but never reach search engines — say so instead
+    if (Array.isArray(patch.listings) && !patch.listings.every((u) => isWebLink(String(u)))) fieldErrors.listings = "invalid_format";
     if (Object.keys(fieldErrors).length) return { ok: false, error: "invalid_form", fieldErrors };
     const parsed = shape.safeParse({ ...current, ...patch });
     if (!parsed.success) {

@@ -42,6 +42,8 @@ export const settingsSchema = z.object({
       telegram: z.string().default(""), // username without @ — hidden when empty
       instagram: z.string().default(""),
       facebook: z.string().default(""),
+      /** The hotel's pages on Booking.com, Expedia, Trip.com, TripAdvisor … — sent to search engines as `sameAs` */
+      listings: z.array(z.string()).default([]),
       receptionHours: L,
     })
     .prefault({}),

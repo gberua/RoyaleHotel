@@ -200,6 +200,14 @@ describe("settings & content", () => {
     const log = await db.activityLog.findFirstOrThrow({ where: { action: "settings.booking" } });
     expect(log.after).toMatchObject({ depositPercent: 40, lateCancellationPenalty: "percent" });
   });
+  it("booking-site links must be full web addresses, so none is silently left out of what Google reads", async () => {
+    as("OWNER");
+    expect(await saveSettings({ ok: true }, form({ section: "contact", listings: "www.booking.com/hotel/ge/royal-palace.html, https://www.expedia.com/h96376855" })))
+      .toMatchObject({ ok: false, fieldErrors: { listings: "invalid_format" } });
+    expect((await saveSettings({ ok: true }, form({ section: "contact", listings: "https://www.booking.com/hotel/ge/royal-palace.html, https://www.expedia.com/h96376855" }))).ok).toBe(true);
+    const row = await db.setting.findUniqueOrThrow({ where: { key: "contact" } });
+    expect((row.value as { listings: string[] }).listings).toEqual(["https://www.booking.com/hotel/ge/royal-palace.html", "https://www.expedia.com/h96376855"]);
+  });
   it("page edits stay in a draft until published", async () => {
     as("MANAGER");
     await db.page.create({ data: { key: "rooms", sections: { title: { en: "Rooms" } } } });

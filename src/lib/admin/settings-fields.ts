@@ -23,7 +23,8 @@ export const SETTINGS_SECTIONS: SectionDef[] = [
     id: "contact", group: "contact", fields: [
       { key: "phone", kind: "tel" }, { key: "phone2", kind: "tel" }, { key: "email", kind: "email" }, { key: "bookingEmail", kind: "email" },
       { key: "whatsapp", kind: "tel" }, { key: "viber", kind: "tel" }, { key: "telegram", kind: "text" },
-      { key: "instagram", kind: "url" }, { key: "facebook", kind: "url" }, { key: "receptionHours", kind: "localized", wide: true },
+      { key: "instagram", kind: "url" }, { key: "facebook", kind: "url" }, { key: "listings", kind: "list", wide: true },
+      { key: "receptionHours", kind: "localized", wide: true },
     ],
   },
   {

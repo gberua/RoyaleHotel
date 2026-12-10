@@ -1,15 +1,22 @@
 import type { Settings } from "./settings-schema";
 import { tr } from "./i18n-content";
-import { SITE_URL } from "./seo";
-import { absoluteUrl } from "./site-url";
+import { SITE_URL, absoluteUrl, isWebLink } from "./site-url";
+
+/** Trimmed, non-empty, first occurrence only. */
+const unique = (values: string[]) => [...new Set(values.map((v) => v.trim()).filter(Boolean))];
 
 export function hotelSchema(s: Settings, locale: string, opts: { image?: string; amenities?: string[]; priceRange?: string; url: string }) {
+  const name = tr(s.hotel.name, locale) || "Royal Palace";
+  // the hotel's other pages online, so search engines and AI assistants know they're all the same hotel
+  const sameAs = unique([s.contact.instagram, s.contact.facebook, s.hotel.googleMapsUrl, ...s.contact.listings]).filter(isWebLink);
   return {
     "@context": "https://schema.org",
     "@type": "Hotel",
     "@id": `${SITE_URL}/#hotel`,
-    name: tr(s.hotel.name, locale) || "Royal Palace",
-    alternateName: "Royal Palace Kobuleti",
+    name,
+    // its name in every language, so a search in any of them finds the same hotel
+    alternateName: unique([...Object.values(s.hotel.name), "Royal Palace Kobuleti"].filter((n): n is string => typeof n === "string")).filter((n) => n !== name),
+    ...(sameAs.length ? { sameAs } : {}),
     url: opts.url,
     image: opts.image ? [absoluteUrl(opts.image)] : undefined,
     telephone: s.contact.phone,
@@ -29,9 +36,6 @@ export function hotelSchema(s: Settings, locale: string, opts: { image?: string;
     geo: { "@type": "GeoCoordinates", latitude: s.hotel.lat, longitude: s.hotel.lng },
     hasMap: s.hotel.googleMapsUrl || undefined,
     amenityFeature: opts.amenities?.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
-    aggregateRating:
-      s.trust.googleReviewCount > 0
-        ? { "@type": "AggregateRating", ratingValue: s.trust.googleRating, reviewCount: s.trust.googleReviewCount, bestRating: 5 }
-        : undefined,
+    // no aggregateRating: Google ignores a rating a business publishes about itself, and an unverifiable one risks a penalty
   };
 }
