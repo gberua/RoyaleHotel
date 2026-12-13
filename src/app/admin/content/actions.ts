@@ -280,3 +280,41 @@ export async function deleteTour(_p: ActionResult, form: FormData): Promise<Acti
     done();
   });
 }
+
+// ───────────────────────────── Memories (events held at the hotel, with their photos) ─────────────────────────────
+
+export async function saveMemory(_p: ActionResult, form: FormData): Promise<ActionResult> {
+  return staffAction("content", async (user) => {
+    const id = String(form.get("id") ?? "");
+    const title = localized(form, "title", true);
+    const { eventDate } = z.object({ eventDate: z.string().min(1).refine(isIsoDate, "invalid_date") }).parse({ eventDate: String(form.get("eventDate") ?? "") });
+    const picked = [...new Set(form.getAll("photoIds").map(String).filter(Boolean))].slice(0, 100);
+    // a photo deleted from the library while the form was open is skipped
+    const known = new Set((await db.media.findMany({ where: { id: { in: picked } }, select: { id: true } })).map((m) => m.id));
+    const photoIds = picked.filter((x) => known.has(x));
+    const data = { title, description: localized(form, "description"), eventDate: toDate(eventDate), active: form.get("active") === "on" };
+    const photos = { create: photoIds.map((mediaId, sortOrder) => ({ mediaId, sortOrder })) };
+    if (id) {
+      const before = await db.memory.findUniqueOrThrow({ where: { id }, include: { photos: { orderBy: { sortOrder: "asc" } } } });
+      await db.memory.update({ where: { id }, data: { ...data, photos: { deleteMany: {}, ...photos } } });
+      const snapshot = (x: object) => rec(JSON.parse(JSON.stringify(x)));
+      const d = diff(
+        snapshot({ title: before.title, description: before.description, eventDate: before.eventDate, active: before.active, photoIds: before.photos.map((p) => p.mediaId) }),
+        snapshot({ ...data, photoIds }),
+      );
+      await logActivity({ userId: user.id, action: "memory.update", entity: "Memory", entityId: id, summary: `Memory "${title.en || title.ka}" updated (${d.changed.join(", ") || "no changes"})`, before: d.before, after: d.after });
+    } else {
+      const x = await db.memory.create({ data: { ...data, photos } });
+      await logActivity({ userId: user.id, action: "memory.create", entity: "Memory", entityId: x.id, summary: `Memory "${title.en || title.ka}" added` });
+    }
+    done();
+  });
+}
+
+export async function deleteMemory(_p: ActionResult, form: FormData): Promise<ActionResult> {
+  return staffAction("content", async (user) => {
+    const x = await db.memory.delete({ where: { id: String(form.get("id")) } }); // its photo links cascade; the photos stay in the library
+    await logActivity({ userId: user.id, action: "memory.delete", entity: "Memory", entityId: x.id, summary: `Memory "${rec(x.title).en || rec(x.title).ka}" deleted` });
+    done();
+  });
+}

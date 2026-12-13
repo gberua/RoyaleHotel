@@ -19,6 +19,7 @@ export const NAV = [
   { href: "/amenities", key: "amenities" },
   { href: "/offers", key: "offers" },
   { href: "/gallery", key: "gallery" },
+  { href: "/memories", key: "memories" },
   { href: "/kobuleti", key: "kobuleti" },
   { href: "/tours", key: "tours" },
   { href: "/reviews", key: "reviews" },
@@ -26,13 +27,13 @@ export const NAV = [
 ] as const;
 
 /** Routes that open with a full-bleed photo: the header starts transparent with white text. */
-const OVERLAY = new Set(["/", "/rooms", "/amenities", "/offers", "/gallery", "/kobuleti", "/tours"]);
+const OVERLAY = new Set(["/", "/rooms", "/amenities", "/offers", "/gallery", "/kobuleti", "/tours", "/memories"]);
 export const isOverlayRoute = (path: string) => OVERLAY.has(path) || /^\/offers\/[^/]+$/.test(path);
 
 type Props = {
   contact: { phone: string; tel: string; email: string; address: string; whatsapp: string | null; viber: string | null; telegram: string | null; instagram: string; facebook: string };
   menuImages: Record<string, MenuImage>;
-  /** nav keys to leave out (e.g. "tours" while no tour is published) */
+  /** nav keys to leave out (e.g. "tours" while no tour is published, "memories" while no event is) */
   hidden?: string[];
 };
 

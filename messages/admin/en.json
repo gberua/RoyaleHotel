@@ -435,6 +435,7 @@
       "offer": "Offer",
       "attraction": "Kobuleti",
       "tour": "Tour",
+      "memory": "Memories",
       "page": "Page share image"
     },
     "cat": {
@@ -653,7 +654,8 @@
       "policies": "Policies",
       "offers": "Offers & packages",
       "kobuleti": "Kobuleti",
-      "tours": "Tours"
+      "tours": "Tours",
+      "memories": "Memories"
     },
     "pages": {
       "home": "Home page",
@@ -663,6 +665,7 @@
       "gallery": "Gallery",
       "kobuleti": "About Kobuleti",
       "tours": "Tours",
+      "memories": "Memories",
       "reviews": "Reviews",
       "contact": "Contact",
       "faq": "FAQ",
@@ -676,6 +679,7 @@
       "gallery": "Page title, intro, SEO",
       "kobuleti": "Page title, intro, SEO",
       "tours": "Page title, intro, SEO",
+      "memories": "Page title, intro, SEO",
       "reviews": "Page title, intro, SEO",
       "contact": "Page title, intro, SEO",
       "faq": "Page title, intro, SEO",
@@ -779,7 +783,11 @@
     "tourDuration": "Duration (e.g. Full day)",
     "tourMainPhoto": "Main photo",
     "tourMorePhotos": "More photos",
-    "addTour": "Add a tour"
+    "addTour": "Add a tour",
+    "memoriesHint": "Events held at the hotel (weddings, concerts, celebrations) with their photos; the Memories page shows the newest first. The page is hidden from the menu while no event is published. Upload photos in the Media library first. Page intro:",
+    "eventDate": "Event date",
+    "memoryPhotos": "Photos",
+    "addMemory": "Add an event"
   },
   "bk": {
     "title": "Bookings",

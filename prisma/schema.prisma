@@ -130,6 +130,7 @@ model Media {
   checksum      String?        @unique
   createdAt     DateTime       @default(now())
   roomTypes     RoomTypePhoto[]
+  memories      MemoryPhoto[]
 
   @@index([category, inGallery])
 }
@@ -595,6 +596,29 @@ model Attraction {
   mapUrl      String?
   sortOrder   Int     @default(0)
   active      Boolean @default(true)
+}
+
+/// An event held at the hotel (wedding, concert, celebration …) shown with its photos on the public Memories page.
+model Memory {
+  id          String        @id @default(cuid())
+  title       Json
+  description Json?
+  eventDate   DateTime      @db.Date
+  active      Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  photos      MemoryPhoto[]
+
+  @@index([eventDate])
+}
+
+model MemoryPhoto {
+  memoryId  String
+  mediaId   String
+  sortOrder Int    @default(0)
+  memory    Memory @relation(fields: [memoryId], references: [id], onDelete: Cascade)
+  media     Media  @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([memoryId, mediaId])
 }
 
 model FaqItem {

@@ -296,6 +296,28 @@ export async function getTours() {
   }));
 }
 
+/** Events held at the hotel (Memories page), newest first, each with its photos in the chosen order. */
+export async function getMemories() {
+  "use cache";
+  cacheLife("days");
+  cacheTag(TAGS.content, TAGS.media);
+  const rows = await db.memory.findMany({
+    where: (await draftMode()).isEnabled ? {} : { active: true },
+    orderBy: [{ eventDate: "desc" }, { createdAt: "desc" }],
+    include: { photos: { orderBy: { sortOrder: "asc" }, select: { mediaId: true } } },
+  });
+  const media = await getMediaByIds([...new Set(rows.flatMap((r) => r.photos.map((p) => p.mediaId)))]);
+  const byId = new Map(media.map((m) => [m.id, m]));
+  return rows.map((r) => ({
+    id: r.id,
+    title: r.title as Record<string, string>,
+    description: (r.description ?? {}) as Record<string, string>,
+    /** YYYY-MM-DD */
+    eventDate: r.eventDate.toISOString().slice(0, 10),
+    photos: r.photos.map((p) => byId.get(p.mediaId)).filter((x): x is Img => Boolean(x)),
+  }));
+}
+
 export async function getFaq() {
   "use cache";
   cacheLife("days");

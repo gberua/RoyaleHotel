@@ -10,6 +10,7 @@
     "amenities": "Amenities",
     "offers": "Offers",
     "gallery": "Gallery",
+    "memories": "Memories",
     "kobuleti": "Kobuleti",
     "tours": "Tours",
     "reviews": "Reviews",
@@ -181,6 +182,11 @@
     "intro": "Day trips around Adjara and beyond, arranged by the hotel. Ask our team for details.",
     "none": "Tours will be listed here soon. Ask at reception for what is available.",
     "ask": "To arrange a tour, ask at reception or contact us. We will help you choose and plan it."
+  },
+  "memories": {
+    "title": "Memories",
+    "intro": "Weddings, concerts and celebrations held at the hotel, in photos.",
+    "none": "Photos from events at the hotel will appear here soon."
   },
   "reviews": {
     "title": "Guest reviews",
