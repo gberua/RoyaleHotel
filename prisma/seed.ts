@@ -82,7 +82,7 @@ async function main() {
     googleMapsUrl: "https://maps.google.com/?cid=13029375242325335259",
     checkInFrom: "14:00",
     checkOutUntil: "12:00",
-    beachDistanceM: 200,
+    beachDistanceM: 60,
     airportDistanceKm: 30,
     airportDriveMin: 35,
   });

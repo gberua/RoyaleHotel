@@ -1,5 +1,20 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { categoryFor, entryFor, heroSettings, missingFiles, parseCatalog, problems, storageProblem, toPosix } from "../../scripts/lib/photo-catalog";
+
+describe("real photo catalog (assets/real-photos/catalog.json)", () => {
+  const catalog = parseCatalog(JSON.parse(readFileSync("assets/real-photos/catalog.json", "utf8")));
+
+  it("has no problems the importer would refuse", () => {
+    expect(problems(catalog)).toEqual([]);
+  });
+
+  it("keeps the street-and-park aerial off the site", () => {
+    const e = entryFor(catalog, "palasi 3/DJI_20261117141929_0815_D.jpg.jpg");
+    expect(e?.gallery).toBeUndefined();
+    expect(e?.category).toBe("unsorted");
+  });
+});
 
 describe("photo catalog", () => {
   it("matches catalog keys on Windows paths", () => {
