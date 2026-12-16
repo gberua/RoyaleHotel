@@ -17,6 +17,7 @@ export const NAV = [
   { href: "/", key: "home" },
   { href: "/rooms", key: "rooms" },
   { href: "/amenities", key: "amenities" },
+  { href: "/restaurant", key: "restaurant" },
   { href: "/offers", key: "offers" },
   { href: "/gallery", key: "gallery" },
   { href: "/memories", key: "memories" },
@@ -27,7 +28,7 @@ export const NAV = [
 ] as const;
 
 /** Routes that open with a full-bleed photo: the header starts transparent with white text. */
-const OVERLAY = new Set(["/", "/rooms", "/amenities", "/offers", "/gallery", "/kobuleti", "/tours", "/memories"]);
+const OVERLAY = new Set(["/", "/rooms", "/amenities", "/restaurant", "/offers", "/gallery", "/kobuleti", "/tours", "/memories"]);
 export const isOverlayRoute = (path: string) => OVERLAY.has(path) || /^\/offers\/[^/]+$/.test(path);
 
 type Props = {

@@ -1,6 +1,6 @@
 {
   "buildCommand": "node scripts/vercel-build.mjs",
-  "git": { "deploymentEnabled": { "real-photos": false } },
+  "git": { "deploymentEnabled": { "real-photos": false, "restaurant": false } },
   "regions": ["fra1"],
   "crons": [{ "path": "/api/cron/maintenance", "schedule": "0 3 * * *" }]
 }

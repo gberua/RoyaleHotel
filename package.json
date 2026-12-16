@@ -18,6 +18,7 @@
     "photos:real": "tsx scripts/import-images.ts --real",
     "rooms:real": "tsx scripts/live-rooms.ts",
     "tours:add": "tsx scripts/add-tours.ts",
+    "dishes:add": "tsx scripts/add-dishes.ts",
     "postinstall": "prisma generate && node scripts/fonts.mjs",
     "demo:hero": "tsx scripts/demo-hero.ts",
     "demo:photos": "tsx scripts/demo-photos.ts",

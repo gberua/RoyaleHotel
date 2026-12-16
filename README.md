@@ -95,6 +95,7 @@ person picks their own language (My account; the login screen has a switch too).
 | Photos | Media library | drag-drop many files (auto WebP + AVIF), order per room / gallery, alt text ×3, cover, Replace, DEMO filter |
 | Texts & SEO | Website content | drafts → *Preview* (shows the real site with your draft) → *Publish* |
 | Tours | Website content → Tours | tours the hotel offers: text and photos only, no prices; the Tours page and its menu link appear once a tour is published |
+| Restaurant | Website content → Restaurant | dishes with name, short description and photos, no prices; the Restaurant page and its menu link appear once a dish is published |
 | Memories | Website content → Memories | events held at the hotel (weddings, concerts, celebrations) with their date, text and photos, newest first; the Memories page and its menu link appear once an event is published |
 | Staff | Staff (owner only) | roles: Owner · Manager · Receptionist · Housekeeping; e-mail invite or one-time password; 5 wrong passwords lock an account for 15 min |
 | Hotel facts, booking rules, payments, alerts, currencies | Settings (owner only) | optional daily exchange-rate update from the National Bank of Georgia |
@@ -154,6 +155,7 @@ behind Nginx/Caddy with HTTPS. Media lives in `./storage/media` — back it up t
 | `npm run images` | import photos from `assets/google-maps/` |
 | `npm run photos:real` | import the real hotel photos listed in `assets/real-photos/catalog.json` |
 | `npm run rooms:real` | replace the demo rooms with the hotel's real list (59 rooms, `scripts/lib/room-plan.ts`); never changes prices, refuses while a room to be removed has a booking |
+| `npm run dishes:add` | add the ten starting dishes with their credited photos. On the live site run it once after the deploy that creates the table, with the live `DATABASE_URL` plus `STORAGE_DRIVER=blob` and `BLOB_READ_WRITE_TOKEN`, then save anything under Website content so the pages refresh. Re-running never re-adds dishes you deleted; `--update` restores the starting text |
 | `npm run demo:photos` | (re)import the licensed demo photos |
 | `npm run db:studio` | browse the database |
 | `npm run typecheck` / `npm run lint` | checks |

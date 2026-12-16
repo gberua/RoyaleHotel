@@ -584,6 +584,21 @@ model Tour {
   createdAt DateTime @default(now())
 }
 
+/// Traditional dishes shown on the Restaurant page — for showing the food only: no prices are stored or shown.
+model Dish {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        Json
+  description Json
+  /// main photo
+  mediaId     String?
+  /// more photos (Media ids)
+  photoIds    String[] @default([])
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
 model Attraction {
   id          String  @id @default(cuid())
   slug        String  @unique

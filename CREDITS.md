@@ -76,3 +76,19 @@ Shown on the Tours page. CC BY-SA licences require crediting the author and nami
 | tours/prometheus-cave.jpg | Prometheus Cave stalagmites | Jon Gudorf Photography | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Prometheus_cave,_Georgia.jpg) |
 | tours/prometheus-cave-kumistavi.jpg | Prometheus Cave hall | Alexey Komarov | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kumistavi_cave_2023-08-25-5.jpg) |
 | tours/prometheus-cave-16.jpg | Prometheus Cave stalactites | Paata vardanashvili | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Prometheus_Cave_16.jpg) |
+
+## Restaurant dish photos
+
+Shown on the Restaurant page. CC BY and CC BY-SA licences require crediting the author and naming the licence.
+
+| File | Description | Author | Licence | Source |
+|---|---|---|---|---|
+| dishes/adjarian-khachapuri.jpg | Adjarian khachapuri with an egg yolk and butter on a white plate | Valeria Boltneva | Pexels License | [Pexels](https://www.pexels.com/photo/khachapuri-on-plate-15913594/) |
+| dishes/khinkali.jpg | Three khinkali with parsley on a white plate | N509FZ | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pork_Khinkali_at_Georgia%27s_Feast,_Beijing_(20230719120524).jpg) |
+| dishes/mtsvadi.jpg | Grilled meat with sliced onion and herbs on a cast-iron plate, with red sauce and bread | Ser Amantio di Nicolao | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Lamb_shish_kebab_with_onions_and_spicy_sauce_at_Little_Georgia_restaurant.jpg) |
+| dishes/chkmeruli.jpg | Chicken in garlic sauce in a dark clay dish | Gigi Griffis from Full-Time Traveler | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Georgian_cuisine_(33309210248).jpg) |
+| dishes/lobio.jpg | Lobio with herbs and onion in a small clay pot, next to a loaf of bread | Georgian Recipes at Georgia About | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lobio_with_tomatoes.jpg) |
+| dishes/pkhali.jpg | Spinach pkhali on a white plate | Georgi1 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ispanakhis_pkhali.JPG) |
+| dishes/badrijani-nigvzit.jpg | Aubergine rolls with walnut paste, pomegranate seeds and greens | Sdkb | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Nigvziani_badrijani_in_Vilnius.jpg) |
+| dishes/chakapuli.jpg | Chakapuli: meat stewed with green plums and herbs in a glass bowl | Georgian Recipes at Georgia About | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chakapuli.jpg) |
+| dishes/churchkhela.jpg | Strings of churchkhela in several colours | Victoria Vasilieva | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Churchkela_on_a_plate.jpg) |

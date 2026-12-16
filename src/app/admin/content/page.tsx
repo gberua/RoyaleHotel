@@ -14,12 +14,12 @@ import { ActionButton, AdminForm, Card, LocalizedInput, SelectInput, TextInput, 
 import { SortableList } from "@/components/admin/Sortable";
 import { MediaPicker } from "@/components/admin/MediaPicker";
 import {
-  deleteAttraction, deleteFaq, deleteMemory, deleteOffer, deletePolicy, deleteTour, discardPolicyDraft, orderAttractions, orderFaq, orderOffers, orderPolicies,
-  orderTours, publishPolicy, saveAttraction, saveFaq, saveOffer, savePolicyDraft, saveMemory, saveTour,
+  deleteAttraction, deleteDish, deleteFaq, deleteMemory, deleteOffer, deletePolicy, deleteTour, discardPolicyDraft, orderAttractions, orderDishes, orderFaq, orderOffers, orderPolicies,
+  orderTours, publishPolicy, saveAttraction, saveDish, saveFaq, saveOffer, savePolicyDraft, saveMemory, saveTour,
 } from "./actions";
 
 export const metadata: Metadata = { title: "Website content" };
-const TABS = ["pages", "faq", "policies", "offers", "kobuleti", "tours", "memories"] as const;
+const TABS = ["pages", "faq", "policies", "offers", "kobuleti", "tours", "restaurant", "memories"] as const;
 type L = Record<string, string>;
 
 async function Content({ searchParams }: { searchParams: PageProps<"/admin/content">["searchParams"] }) {
@@ -187,6 +187,35 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/conte
           }))} />
         </Card>
         <Card title={t("content.addTour")}>{form()}</Card>
+      </div>
+    );
+  } else if (tab === "restaurant") {
+    const items = await db.dish.findMany({ orderBy: { sortOrder: "asc" } });
+    const form = (x?: (typeof items)[number]) => (
+      <AdminForm action={saveDish} submit={x ? t("common.save") : t("common.add")} resetOnSuccess={!x} tone={x ? "ghost" : "primary"} className="space-y-3">
+        {x && <input type="hidden" name="id" value={x.id} />}
+        <LocalizedInput label={t("content.dishName")} name="name" value={x?.name as L} required />
+        <LocalizedInput label={t("content.dishDescription")} name="description" value={x?.description as L} multiline rows={3} required />
+        <MediaPicker name="mediaId" value={x?.mediaId} label={t("content.dishPhoto")} noneLabel={t("content.noPhoto")} />
+        <MediaPicker name="photoIds" multiple values={x?.photoIds} label={t("content.dishMorePhotos")} noneLabel={t("content.noPhoto")} />
+        <Toggle name="active" label={t("content.published")} defaultChecked={x?.active ?? true} hint={t("content.publishedHint")} />
+      </AdminForm>
+    );
+    body = (
+      <div className="space-y-4">
+        <p className="text-sm text-ink-700">{t("content.restaurantHint")} <Link href="/admin/content/pages/restaurant" className="font-semibold text-sea-700 hover:underline">{t("content.pages.restaurant")}</Link> · <Link href="/admin/media" className="font-semibold text-sea-700 hover:underline">{t("nav.media")}</Link></p>
+        <Card actions={preview("/restaurant")}>
+          <SortableList action={orderDishes} items={items.map((x) => ({
+            id: x.id,
+            node: (
+              <details>
+                <summary className="flex cursor-pointer flex-wrap items-center gap-2 p-1"><span className="font-semibold">{tr(x.name, loc)}</span><span className={pill(x.active)}>{x.active ? t("content.published") : t("content.draftBadge")}</span></summary>
+                <div className="mt-2 space-y-2 border-t border-ink-100 pt-3">{form(x)}<ActionButton action={deleteDish} fields={{ id: x.id }} label={t("common.delete")} tone="danger" confirm={t("content.deleteConfirm")} /></div>
+              </details>
+            ),
+          }))} />
+        </Card>
+        <Card title={t("content.addDish")}>{form()}</Card>
       </div>
     );
   } else if (tab === "memories") {

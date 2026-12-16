@@ -114,6 +114,9 @@ export async function deleteMedia(_p: ActionResult, form: FormData): Promise<Act
       await tx.tour.updateMany({ where: { mediaId: id }, data: { mediaId: null } });
       for (const x of await tx.tour.findMany({ where: { photoIds: { has: id } }, select: { id: true, photoIds: true } }))
         await tx.tour.update({ where: { id: x.id }, data: { photoIds: x.photoIds.filter((p) => p !== id) } });
+      await tx.dish.updateMany({ where: { mediaId: id }, data: { mediaId: null } });
+      for (const x of await tx.dish.findMany({ where: { photoIds: { has: id } }, select: { id: true, photoIds: true } }))
+        await tx.dish.update({ where: { id: x.id }, data: { photoIds: x.photoIds.filter((p) => p !== id) } });
       await tx.page.updateMany({ where: { ogImageId: id }, data: { ogImageId: null } });
       await tx.media.delete({ where: { id } }); // room-type links cascade
     });

@@ -6,12 +6,13 @@ import { SITE_URL } from "@/lib/seo";
 
 /** Every public page in every language, with hreflang alternates. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [rooms, offers, policies, tours, memories] = await Promise.all([
+  const [rooms, offers, policies, tours, memories, dishes] = await Promise.all([
     db.roomType.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
     db.offer.findMany({ where: { active: true }, select: { slug: true, createdAt: true } }),
     db.policy.findMany({ select: { slug: true, updatedAt: true } }),
     db.tour.count({ where: { active: true } }),
     db.memory.count({ where: { active: true } }),
+    db.dish.count({ where: { active: true } }),
   ]);
   const pages: { path: string; priority: number; lastModified?: Date }[] = [
     { path: "/", priority: 1 },
@@ -21,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...offers.map((o) => ({ path: `/offers/${o.slug}`, priority: 0.6, lastModified: o.createdAt })),
     { path: "/amenities", priority: 0.7 },
     { path: "/gallery", priority: 0.6 },
+    ...(dishes ? [{ path: "/restaurant", priority: 0.7 }] : []),
     { path: "/kobuleti", priority: 0.7 },
     ...(tours ? [{ path: "/tours", priority: 0.7 }] : []),
     ...(memories ? [{ path: "/memories", priority: 0.6 }] : []),

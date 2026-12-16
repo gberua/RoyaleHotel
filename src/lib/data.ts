@@ -31,16 +31,17 @@ export type Img = {
   isDemo: boolean;
   credit: string | null;
   creditUrl: string | null;
+  license: string | null;
 };
 
 type MediaRow = {
   id: string; url: string; width: number; height: number; blurDataUrl: string | null;
-  alt: unknown; category: string; isDemo: boolean; credit: string | null; creditUrl: string | null;
+  alt: unknown; category: string; isDemo: boolean; credit: string | null; creditUrl: string | null; license: string | null;
 };
 const toImg = (m: MediaRow): Img => ({
   id: m.id, url: m.url, width: m.width, height: m.height, blurDataUrl: m.blurDataUrl,
   alt: (m.alt as Record<string, string> | null) ?? null, category: m.category,
-  isDemo: m.isDemo, credit: m.credit, creditUrl: m.creditUrl,
+  isDemo: m.isDemo, credit: m.credit, creditUrl: m.creditUrl, license: m.license,
 });
 
 // ─── Settings ───
@@ -315,6 +316,23 @@ export async function getMemories() {
     /** YYYY-MM-DD */
     eventDate: r.eventDate.toISOString().slice(0, 10),
     photos: r.photos.map((p) => byId.get(p.mediaId)).filter((x): x is Img => Boolean(x)),
+  }));
+}
+
+/** Traditional dishes of the restaurant (for showing the food only: no prices). */
+export async function getDishes() {
+  "use cache";
+  cacheLife("days");
+  cacheTag(TAGS.content, TAGS.media);
+  const rows = await db.dish.findMany({ where: (await draftMode()).isEnabled ? {} : { active: true }, orderBy: { sortOrder: "asc" } });
+  const media = await getMediaByIds([...new Set(rows.flatMap((r) => [r.mediaId, ...r.photoIds]).filter((x): x is string => !!x))]);
+  const byId = new Map(media.map((m) => [m.id, m]));
+  return rows.map((r) => ({
+    slug: r.slug,
+    name: r.name as Record<string, string>,
+    description: r.description as Record<string, string>,
+    image: r.mediaId ? byId.get(r.mediaId) ?? null : null,
+    photos: r.photoIds.filter((id) => id !== r.mediaId).map((id) => byId.get(id)).filter((x): x is Img => Boolean(x)),
   }));
 }
 
