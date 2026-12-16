@@ -96,7 +96,7 @@ export async function deleteFaq(_p: ActionResult, form: FormData): Promise<Actio
   });
 }
 
-const orderAction = (model: "faqItem" | "offer" | "attraction" | "tour" | "policy", idField: "id" | "slug") => async (_p: ActionResult, form: FormData): Promise<ActionResult> =>
+const orderAction = (model: "faqItem" | "offer" | "attraction" | "tour" | "dish" | "policy", idField: "id" | "slug") => async (_p: ActionResult, form: FormData): Promise<ActionResult> =>
   staffAction("content", async (user) => {
     const ids = String(form.get("order") ?? "").split(",").filter(Boolean);
     const delegate = db[model] as unknown as { update: (a: unknown) => Prisma.PrismaPromise<unknown> };
@@ -109,6 +109,7 @@ export async function orderFaq(p: ActionResult, form: FormData) { return orderAc
 export async function orderOffers(p: ActionResult, form: FormData) { return orderAction("offer", "id")(p, form); }
 export async function orderAttractions(p: ActionResult, form: FormData) { return orderAction("attraction", "id")(p, form); }
 export async function orderTours(p: ActionResult, form: FormData) { return orderAction("tour", "id")(p, form); }
+export async function orderDishes(p: ActionResult, form: FormData) { return orderAction("dish", "id")(p, form); }
 export async function orderPolicies(p: ActionResult, form: FormData) { return orderAction("policy", "slug")(p, form); }
 
 // ───────────────────────────── Policies (draft → publish) ─────────────────────────────
@@ -315,6 +316,41 @@ export async function deleteMemory(_p: ActionResult, form: FormData): Promise<Ac
   return staffAction("content", async (user) => {
     const x = await db.memory.delete({ where: { id: String(form.get("id")) } }); // its photo links cascade; the photos stay in the library
     await logActivity({ userId: user.id, action: "memory.delete", entity: "Memory", entityId: x.id, summary: `Memory "${rec(x.title).en || rec(x.title).ka}" deleted` });
+    done();
+  });
+}
+
+// ───────────────────────────── Dishes (restaurant, for showing the food only: no prices) ─────────────────────────────
+
+export async function saveDish(_p: ActionResult, form: FormData): Promise<ActionResult> {
+  return staffAction("content", async (user) => {
+    const id = String(form.get("id") ?? "");
+    const name = localized(form, "name", true);
+    const mediaId = String(form.get("mediaId") ?? "") || null;
+    const data = {
+      name, description: localized(form, "description", true),
+      mediaId, photoIds: [...new Set(form.getAll("photoIds").map(String).filter((x) => x && x !== mediaId))].slice(0, 12),
+      active: form.get("active") === "on",
+    };
+    if (id) {
+      const before = await db.dish.findUniqueOrThrow({ where: { id } });
+      await db.dish.update({ where: { id }, data });
+      const d = diff(rec(JSON.parse(JSON.stringify(before))), JSON.parse(JSON.stringify({ ...before, ...data })));
+      await logActivity({ userId: user.id, action: "dish.update", entity: "Dish", entityId: id, summary: `Dish "${name.en || name.ka}" updated (${d.changed.join(", ") || "no changes"})`, before: d.before, after: d.after });
+    } else {
+      let slug = slugify(name.en || name.ka);
+      if (await db.dish.findUnique({ where: { slug } })) slug = `${slug}-${Date.now().toString(36)}`;
+      const x = await db.dish.create({ data: { ...data, slug, sortOrder: await db.dish.count() } });
+      await logActivity({ userId: user.id, action: "dish.create", entity: "Dish", entityId: x.id, summary: `Dish "${name.en || name.ka}" added` });
+    }
+    done();
+  });
+}
+
+export async function deleteDish(_p: ActionResult, form: FormData): Promise<ActionResult> {
+  return staffAction("content", async (user) => {
+    const x = await db.dish.delete({ where: { id: String(form.get("id")) } });
+    await logActivity({ userId: user.id, action: "dish.delete", entity: "Dish", entityId: x.id, summary: `Dish "${rec(x.name).en || rec(x.name).ka}" deleted` });
     done();
   });
 }
