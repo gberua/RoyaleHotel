@@ -188,7 +188,7 @@ Run: `npx playwright test tests/e2e/restaurant.spec.ts tests/e2e/layout.spec.ts`
 
 **Interfaces:**
 - Produces:
-  - `type DishSeed = { slug: string; name: Record<"ka" | "en" | "ru", string>; description: Record<"ka" | "en" | "ru", string>; photo: { file: string; source: string; author: string; license: string; alt: Record<"ka" | "en" | "ru", string> } }`, plus `export const DISHES: DishSeed[]` in the display order below. `source` is the photo's page URL. `file` is relative to `assets/dishes/`.
+  - `type DishSeed = { slug: string; name: Record<"ka" | "en" | "ru", string>; description: Record<"ka" | "en" | "ru", string>; photo?: { file: string; source: string; author: string; license: string; alt: Record<"ka" | "en" | "ru", string> } }`, plus `export const DISHES: DishSeed[]` in the display order below. `source` is the photo's page URL. `file` is relative to `assets/dishes/`. Only borano has no `photo`: its dish is created with `mediaId: null`.
   - `addDishes(db: PrismaClient, opts: { update: boolean; processPhoto: (buf: Buffer, name: string) => Promise<ProcessedImage> }): Promise<{ slug: string; result: "added" | "updated" | "skipped" }[]>`.
     - For each dish, look up its photo's Media row by `sourceFile = "dishes/<file>"` or by the checksum (sha256 of the file bytes). Only when there is none, process the file and create the row (`isDemo: true`, `category: "restaurant"`, `inGallery: false`, `alt`, `credit: "Photo by <author>"`, `creditUrl: source`, `license`, `sourceFile`).
     - Then create the dish if its slug is missing: `active: true`, `mediaId` = that photo, appended to the end. If the slug exists, overwrite name, description and mediaId only when `opts.update` is set; otherwise return `"skipped"`.
@@ -206,26 +206,21 @@ Dishes, in order (slug: en name / ka name / ru name). Write a description of one
 9. `borano`: Borano / ბორანო / Борано
 10. `churchkhela`: Churchkhela / ჩურჩხელა / Чурчхела
 
-- [ ] **Step 1: Find one photo per dish.** Search Wikimedia Commons through its API, not by scraping pages: `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=<dish>&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=2400&format=json`, with a generic `User-Agent: RoyalPalaceHotelSite/1.0` and no personal details.
-  - Licence: CC0, CC BY or CC BY-SA only.
-  - Size: at least 1600 px on the long edge.
-  - Content: the dish clearly visible and appetising; no faces, no restaurant names or logos, no watermarks.
-  - Look at each candidate (open the thumbnail) before choosing.
-  - For khachapuri, reuse Pexels 15913594 (already credited in `assets/demo/demo-photos.json`). Download it from `https://images.pexels.com/photos/15913594/pexels-photo-15913594.jpeg?auto=compress&cs=tinysrgb&w=2400`.
-  - If Commons has no acceptable photo of a dish, try Pexels or Unsplash pages through the web-fetch agent. If nothing passes, report the dish: don't use a photo of a different dish.
-
-  Save each photo as `assets/dishes/<slug>.jpg` at most 2400 px wide, and record source, author and licence for the manifest.
+- [ ] **Step 1: Bring in the photos (already sourced).** The controller sourced and checked the photos in advance. They are in `C:\Users\User\.claude\jobs\471c43da\tmp\dishes\` (`<slug>.jpg` plus `photos.json` with source, author and licence). For each photo:
+  - Re-encode it into `assets/dishes/<slug>.jpg` with sharp (`failOn: "none"`, `.rotate()`, longest edge at most 2400 px, JPEG quality 88, no metadata). `mtsvadi.jpg` fails strict decoding, and this cleans it.
+  - Borano has no photo, because no free photo exists. Its manifest entry has no `photo`.
+  - Take names, descriptions and alt texts verbatim from `.superpowers/sdd/2026-12-16-restaurant/dish-texts.json`. Take source, author and licence from `photos.json`.
 - [ ] **Step 2: Write the failing tests.**
   - `tests/unit/dishes-manifest.test.ts`:
     - (a) 10 dishes with unique slugs in the order above;
     - (b) every name, description and alt text is non-empty in ka, en and ru;
     - (c) no text matches `/₾|\bGEL\b|\blari\b|\d\s*(gel|lari|лари|ლარი)/i` and no text contains a digit followed by a currency word;
-    - (d) each `assets/dishes/<file>` exists;
-    - (e) each `license` matches `/^(CC0|CC BY(-SA)? [0-9.]+|Pexels License|Unsplash License)$/` and each `source` is an `https://` URL;
+    - (d) exactly one dish, `borano`, has no photo, and every other dish's `assets/dishes/<file>` exists;
+    - (e) each photo's `license` matches `/^(CC0|CC BY(-SA)? [0-9.]+|Pexels License|Unsplash License)$/` and each `source` is an `https://` URL;
     - (f) every ka text contains Georgian letters (`/[\u10D0-\u10FF]/`), and every ru text contains Cyrillic letters.
   - `tests/integration/add-dishes.test.ts`: call `addDishes` with a fake `processPhoto` that returns a fixed `ProcessedImage`, with `url` `/media/dishes/x-<n>.webp`, a unique `checksum` per call, width and height 8. Assert:
-    - the first run returns 10 `added`, with 10 dishes and 10 Media rows, all `isDemo` and category `restaurant`;
-    - after renaming one dish in the DB, a second run returns 10 `skipped`, still 10 dishes and 10 Media rows, and the renamed dish keeps its new name;
+    - the first run returns 10 `added`, with 10 dishes and 9 Media rows, all `isDemo` and category `restaurant`; borano has `mediaId: null`;
+    - after renaming one dish in the DB, a second run returns 10 `skipped`, still 10 dishes and 9 Media rows, and the renamed dish keeps its new name;
     - a run with `update: true` returns `updated` and restores the name.
 - [ ] **Step 3: Run them to verify they fail**: `npx vitest run tests/unit/dishes-manifest.test.ts tests/integration/add-dishes.test.ts` → FAIL (modules missing).
 - [ ] **Step 4: Implement** the manifest, `addDishes`, the CLI, the npm script and the `CREDITS.md` section. Leave `scripts/demo-photos.ts` alone: its `writeCredits` regenerates `CREDITS.md` and would drop the tour and dish sections. Note that in the final report rather than changing it.
