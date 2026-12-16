@@ -14,7 +14,7 @@
 
 ## Global Constraints
 
-- No price anywhere: no price field in the model, the admin form, the manifest or the page; no "₾", "GEL", "lari", "лари" or "ლარ" in dish texts or page copy.
+- No price anywhere: no price field in the model, the admin form, the manifest or the page; no "₾" and no currency words ("GEL", "lari", "лари", "ლარი" as whole words) in dish texts or page copy. Price checks match whole words only: "clarified" must not trip them.
 - Every visible text exists in ka, en and ru; `tests/unit/site-i18n.test.ts` and `tests/unit/admin-i18n.test.ts` must stay green.
 - Follow the Tours code exactly where this plan says "like Tours" (`git show 57c5cb9` is the reference diff).
 - TypeScript strict, no `any`. npm (package-lock), never pnpm/yarn.
@@ -156,7 +156,7 @@ Page (`RestaurantPage`) follows `src/app/[locale]/tours/page.tsx`:
 - [ ] **Step 1: Write the failing e2e** `tests/e2e/restaurant.spec.ts`, built like `tests/e2e/memories.spec.ts` (same `login`, desktop only). Name the test `"restaurant: add a dish, see it on the site with no prices, then delete it"`:
   - In `/admin/content?tab=restaurant`, fill the add-form (the form with `input[name="name.ka"]` and no `input[name="id"]`). Set `name.ka` = `E2E ხაჭაპური ${Date.now().toString(36)}` and `description.ka` = `ტესტი`, leave the English and Russian fields and the photos empty, then press Add.
   - On `/en/restaurant`: the `article` with an `h2` named exactly that Georgian name exists; that article contains the Georgian name exactly once (`getByText(name)` count 1); the article has no `img`.
-  - On the same page: `page.locator("main")` text does not match `/₾|\bGEL\b|lari|лари/i`.
+  - On the same page: `page.locator("main")` text does not match `/₾|\bGEL\b|\blari\b|\d\s*(лари|ლარი)/i`.
   - `footer a[href="/en/restaurant"]` is visible, and `/sitemap.xml` matches `/\/restaurant<\/loc>/`.
   - Delete the dish in the admin (same clicks as the memories spec); `/en/restaurant` no longer shows the heading.
 
@@ -189,10 +189,10 @@ Run: `npx playwright test tests/e2e/restaurant.spec.ts tests/e2e/layout.spec.ts`
 **Interfaces:**
 - Produces:
   - `type DishSeed = { slug: string; name: Record<"ka" | "en" | "ru", string>; description: Record<"ka" | "en" | "ru", string>; photo: { file: string; source: string; author: string; license: string; alt: Record<"ka" | "en" | "ru", string> } }`, plus `export const DISHES: DishSeed[]` in the display order below. `source` is the photo's page URL. `file` is relative to `assets/dishes/`.
-  - `addDishes(db: PrismaClient, opts: { update: boolean; process: (buf: Buffer, name: string) => Promise<ProcessedImage> }): Promise<{ slug: string; result: "added" | "updated" | "skipped" }[]>`.
+  - `addDishes(db: PrismaClient, opts: { update: boolean; processPhoto: (buf: Buffer, name: string) => Promise<ProcessedImage> }): Promise<{ slug: string; result: "added" | "updated" | "skipped" }[]>`.
     - For each dish, look up its photo's Media row by `sourceFile = "dishes/<file>"` or by the checksum (sha256 of the file bytes). Only when there is none, process the file and create the row (`isDemo: true`, `category: "restaurant"`, `inGallery: false`, `alt`, `credit: "Photo by <author>"`, `creditUrl: source`, `license`, `sourceFile`).
     - Then create the dish if its slug is missing: `active: true`, `mediaId` = that photo, appended to the end. If the slug exists, overwrite name, description and mediaId only when `opts.update` is set; otherwise return `"skipped"`.
-  - The CLI passes `process: (b, n) => processImage(b, n, "dishes")`, and `update: process.argv.includes("--update")`.
+  - The CLI passes `processPhoto: (b, n) => processImage(b, n, "dishes")`, and `update: process.argv.includes("--update")`.
 
 Dishes, in order (slug: en name / ka name / ru name). Write a description of one or two plain sentences per language, saying what the dish is. Use no prices and no superlatives.
 1. `adjarian-khachapuri`: Adjarian khachapuri / აჭარული ხაჭაპური / Аджарский хачапури
@@ -219,11 +219,11 @@ Dishes, in order (slug: en name / ka name / ru name). Write a description of one
   - `tests/unit/dishes-manifest.test.ts`:
     - (a) 10 dishes with unique slugs in the order above;
     - (b) every name, description and alt text is non-empty in ka, en and ru;
-    - (c) no text matches `/₾|\bGEL\b|lari|лари|ლარ|\d+\s*(gel|₾)/i`;
+    - (c) no text matches `/₾|\bGEL\b|\blari\b|\d\s*(gel|lari|лари|ლარი)/i` and no text contains a digit followed by a currency word;
     - (d) each `assets/dishes/<file>` exists;
     - (e) each `license` matches `/^(CC0|CC BY(-SA)? [0-9.]+|Pexels License|Unsplash License)$/` and each `source` is an `https://` URL;
     - (f) every ka text contains Georgian letters (`/[\u10D0-\u10FF]/`), and every ru text contains Cyrillic letters.
-  - `tests/integration/add-dishes.test.ts`: call `addDishes` with a fake `process` that returns a fixed `ProcessedImage`, with `url` `/media/dishes/x-<n>.webp`, a unique `checksum` per call, width and height 8. Assert:
+  - `tests/integration/add-dishes.test.ts`: call `addDishes` with a fake `processPhoto` that returns a fixed `ProcessedImage`, with `url` `/media/dishes/x-<n>.webp`, a unique `checksum` per call, width and height 8. Assert:
     - the first run returns 10 `added`, with 10 dishes and 10 Media rows, all `isDemo` and category `restaurant`;
     - after renaming one dish in the DB, a second run returns 10 `skipped`, still 10 dishes and 10 Media rows, and the renamed dish keeps its new name;
     - a run with `update: true` returns `updated` and restores the name.
@@ -239,5 +239,5 @@ Dishes, in order (slug: en name / ka name / ru name). Write a description of one
 - [ ] **Step 1:** `npm run typecheck && npm run lint && npx vitest run` → all pass. Report the counts.
 - [ ] **Step 2:** `npm run build` → completes. Report any warning that mentions `restaurant`.
 - [ ] **Step 3:** Restart the dev server (so the `use cache` pages pick up the dishes). Screenshot `/ka/restaurant`, `/en/restaurant` and `/ru/restaurant` at 1440 px and 375 px. Check: the photos load, the Georgian sub-name shows on en/ru, there are no prices, the menu and footer links appear, and nothing overflows. Also screenshot the admin Restaurant tab.
-- [ ] **Step 4:** Run the e2e suite once: `npx playwright test` → PASS (remember the login limit).
-- [ ] **Step 5:** Push branch `restaurant` to origin (`git push -u origin restaurant`). Never push `main`. Commit any fixes first.
+- [ ] **Step 4:** Run the e2e suite once: `npx playwright test` → PASS. If it stalls at the admin login (8 logins per 15 min), delete the local dev DB's `RateLimit` row whose key starts with `admin-login:` and run again. Local DB only.
+- [ ] **Step 5:** Add `"restaurant": false` to `git.deploymentEnabled` in `vercel.json`, next to `"real-photos": false`. A preview build runs `prisma migrate deploy` against the Vercel preview database, which may be the live one. Commit, then push branch `restaurant` to origin (`git push -u origin restaurant`). Never push `main`.
