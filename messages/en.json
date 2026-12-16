@@ -8,6 +8,7 @@
     "home": "Home",
     "rooms": "Rooms & Suites",
     "amenities": "Amenities",
+    "restaurant": "Restaurant",
     "offers": "Offers",
     "gallery": "Gallery",
     "memories": "Memories",
@@ -182,6 +183,12 @@
     "intro": "Day trips around Adjara and beyond, arranged by the hotel. Ask our team for details.",
     "none": "Tours will be listed here soon. Ask at reception for what is available.",
     "ask": "To arrange a tour, ask at reception or contact us. We will help you choose and plan it."
+  },
+  "restaurant": {
+    "title": "Restaurant",
+    "intro": "Traditional Georgian and Adjarian cooking on the hotel's second floor, with a veranda and live music in the evenings.",
+    "none": "Our dishes will be shown here soon.",
+    "ask": "Questions about the menu, or a table for a group? Ask at reception or contact us."
   },
   "memories": {
     "title": "Memories",

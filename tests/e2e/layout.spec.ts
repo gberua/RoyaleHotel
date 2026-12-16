@@ -20,7 +20,7 @@ async function offScreen(page: Page) {
 }
 
 // "/ka/…" pins Georgian (an unprefixed URL follows the browser's language, which is English in the test browser)
-for (const [path, lang] of [["/ka", "ka"], ["/ka/policies/cancellation", "ka"], ["/en/policies/cancellation", "en"], ["/ru/policies/cancellation", "ru"]]) {
+for (const [path, lang] of [["/ka", "ka"], ["/ka/restaurant", "ka"], ["/ka/policies/cancellation", "ka"], ["/en/policies/cancellation", "en"], ["/ru/policies/cancellation", "ru"]]) {
   test(`phone: nothing runs off the screen on ${path} (cookie banner included)`, async ({ page, isMobile }) => {
     test.skip(!isMobile, "phone layout");
     await page.context().clearCookies(); // first visit: the cookie banner shows
