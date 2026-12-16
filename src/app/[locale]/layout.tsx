@@ -61,7 +61,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const pick = (img?: Img) => (img ? { url: img.url, blur: img.blurDataUrl } : null);
   // The full-screen menu shows a photo for each link
   const menuImages = {
-    home: pick(hero[0]), rooms: pick(rooms[0]), amenities: pick(pool[0]), restaurant: pick(dishes[0]?.image ?? undefined), offers: pick(beach[0]),
+    home: pick(hero[0]), rooms: pick(rooms[0]), amenities: pick(pool[0]), restaurant: pick(dishes.find((d) => d.image)?.image ?? undefined), offers: pick(beach[0]),
     gallery: pick(exterior[0]), memories: pick(memories.find((m) => m.photos.length)?.photos[0] ?? preferReal(lobby[0], lobby[1])), kobuleti: pick(kobuleti[0]), tours: pick(tours[0]?.image ?? view[1] ?? kobuleti[1] ?? kobuleti[0]), reviews: pick(view[0]), contact: pick(preferReal(lobby[0], exterior[1], exterior[0])),
   };
 

@@ -30,8 +30,7 @@ describe("dish manifest", () => {
 
   it("mentions no price or currency", () => {
     for (const t of texts) {
-      expect(t).not.toMatch(/₾|\bGEL\b|\blari\b|\d\s*(gel|lari|лари|ლარი)/i);
-      expect(t).not.toMatch(/\d\s*(gel|lari|лари|ლარი|₾|\$|€)/i);
+      expect(t).not.toMatch(/₾|\bGEL\b|\blari\b|\d\s*(gel|lari|лари|ლარი|₾|\$|€)/i);
     }
   });
 

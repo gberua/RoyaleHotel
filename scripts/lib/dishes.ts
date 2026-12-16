@@ -15,7 +15,7 @@ export const DISHES: DishSeed[] = [
     description: {
       ka: "ნავის ფორმის პური გამდნარი ყველით, რომელსაც მიწოდების წინ კვერცხის გულსა და კარაქს ამატებენ. აჭარის სამზარეულოს სავიზიტო ბარათი.",
       en: "A boat-shaped bread filled with melted cheese, topped with an egg yolk and butter just before it is served. Adjara's signature dish.",
-      ru: "Хлеб в форме лодочки с расплавленным сыром, яичным желтком и сливочным маслом, которые добавляют перед подачей. Визитная карточка аджарской кухни.",
+      ru: "Хлеб в форме лодочки с расплавленным сыром. Перед подачей в него добавляют яичный желток и сливочное масло. Визитная карточка аджарской кухни.",
     },
     photo: {
       file: "adjarian-khachapuri.jpg",
@@ -33,7 +33,7 @@ export const DISHES: DishSeed[] = [
     slug: "khinkali",
     name: { ka: "ხინკალი", en: "Khinkali", ru: "Хинкали" },
     description: {
-      ka: "ცომში გახვეული სუნელებიანი ხორცი, შიგნით ცხელი წვენით. ხინკალს კუდით იჭერენ, ჯერ წვენს სვამენ და მერე ჭამენ.",
+      ka: "ცომში გახვეული სუნელებიანი ხორცი, შიგნით ცხელი წვენით. ხინკალს ხელით მიირთმევენ: ჯერ წვენს სვამენ, მერე კი ჭამენ.",
       en: "Spiced meat wrapped in dough, with hot juices sealed inside. Hold it by the knot, sip the juices first, then eat.",
       ru: "Пряное мясо в тесте с горячим бульоном внутри. Хинкали берут за хвостик, сначала выпивают бульон, а потом едят.",
     },
@@ -113,9 +113,9 @@ export const DISHES: DishSeed[] = [
     slug: "pkhali",
     name: { ka: "ფხალი", en: "Pkhali", ru: "Пхали" },
     description: {
-      ka: "წვრილად დაჭრილი ისპანახი, ჭარხალი ან სხვა მწვანილი ნიგვზით, ნივრითა და სუნელებით, ხშირად ბროწეულის მარცვლებით მორთული.",
-      en: "Finely chopped spinach, beetroot or other greens mixed with ground walnuts, garlic and spices, often topped with pomegranate seeds.",
-      ru: "Мелко рубленные шпинат, свёкла или другая зелень с грецкими орехами, чесноком и пряностями, часто украшенные зёрнами граната.",
+      ka: "წვრილად დაჭრილი ისპანახი, ჭარხალი ან სხვა ბოსტნეული ნიგვზით, ნივრითა და სუნელებით, ხშირად ბროწეულის მარცვლებით მორთული.",
+      en: "Finely chopped spinach, beetroot or other vegetables mixed with ground walnuts, garlic and spices, often topped with pomegranate seeds.",
+      ru: "Мелко рубленные шпинат, свёкла или другие овощи с грецкими орехами, чесноком и пряностями, часто украшенные зёрнами граната.",
     },
     photo: {
       file: "pkhali.jpg",

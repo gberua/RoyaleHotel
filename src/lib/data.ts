@@ -31,16 +31,17 @@ export type Img = {
   isDemo: boolean;
   credit: string | null;
   creditUrl: string | null;
+  license: string | null;
 };
 
 type MediaRow = {
   id: string; url: string; width: number; height: number; blurDataUrl: string | null;
-  alt: unknown; category: string; isDemo: boolean; credit: string | null; creditUrl: string | null;
+  alt: unknown; category: string; isDemo: boolean; credit: string | null; creditUrl: string | null; license: string | null;
 };
 const toImg = (m: MediaRow): Img => ({
   id: m.id, url: m.url, width: m.width, height: m.height, blurDataUrl: m.blurDataUrl,
   alt: (m.alt as Record<string, string> | null) ?? null, category: m.category,
-  isDemo: m.isDemo, credit: m.credit, creditUrl: m.creditUrl,
+  isDemo: m.isDemo, credit: m.credit, creditUrl: m.creditUrl, license: m.license,
 });
 
 // ─── Settings ───

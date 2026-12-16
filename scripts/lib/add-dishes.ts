@@ -31,20 +31,39 @@ async function photoMediaId(db: PrismaClient, photo: NonNullable<DishSeed["photo
   return row.id;
 }
 
+const SEEDED_KEY = "restaurantSeededDishes";
+
+/**
+ * Adds the starting dishes that are not there yet. A slug the script has added before is remembered in the
+ * `restaurantSeededDishes` setting, so a dish the owner deleted is never re-created. `update` restores name and
+ * description only (and a photo only where the dish has none).
+ */
 export async function addDishes(db: PrismaClient, opts: Options) {
+  const row = await db.setting.findUnique({ where: { key: SEEDED_KEY } });
+  const seeded = new Set(Array.isArray(row?.value) ? (row.value as unknown[]).filter((x): x is string => typeof x === "string") : []);
   const results: { slug: string; result: "added" | "updated" | "skipped" }[] = [];
   for (const d of DISHES) {
-    const mediaId = d.photo ? await photoMediaId(db, d.photo, opts.processPhoto) : null;
     const existing = await db.dish.findUnique({ where: { slug: d.slug } });
-    if (!existing) {
-      await db.dish.create({ data: { slug: d.slug, name: d.name, description: d.description, mediaId, active: true, sortOrder: await db.dish.count() } });
-      results.push({ slug: d.slug, result: "added" });
-    } else if (opts.update) {
+    if (!existing && seeded.has(d.slug)) {
+      results.push({ slug: d.slug, result: "skipped" });
+    } else if (existing) {
+      seeded.add(d.slug);
+      if (!opts.update) {
+        results.push({ slug: d.slug, result: "skipped" });
+        continue;
+      }
+      const mediaId = !existing.mediaId && d.photo ? await photoMediaId(db, d.photo, opts.processPhoto) : existing.mediaId;
       await db.dish.update({ where: { slug: d.slug }, data: { name: d.name, description: d.description, mediaId } });
       results.push({ slug: d.slug, result: "updated" });
     } else {
-      results.push({ slug: d.slug, result: "skipped" });
+      const mediaId = d.photo ? await photoMediaId(db, d.photo, opts.processPhoto) : null;
+      const last = await db.dish.aggregate({ _max: { sortOrder: true } });
+      await db.dish.create({ data: { slug: d.slug, name: d.name, description: d.description, mediaId, active: true, sortOrder: (last._max.sortOrder ?? -1) + 1 } });
+      seeded.add(d.slug);
+      results.push({ slug: d.slug, result: "added" });
     }
   }
+  const value = [...seeded];
+  await db.setting.upsert({ where: { key: SEEDED_KEY }, create: { key: SEEDED_KEY, value }, update: { value } });
   return results;
 }

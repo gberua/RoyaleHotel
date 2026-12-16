@@ -44,4 +44,45 @@ describe("addDishes", () => {
     expect((await db.dish.findUniqueOrThrow({ where: { slug: "khinkali" } })).name).toEqual(original);
     expect(await db.media.count()).toBe(9);
   });
+
+  it("never re-adds a dish that was deleted, not even with update", async () => {
+    await addDishes(db, { update: false, processPhoto });
+    await db.dish.delete({ where: { slug: "mtsvadi" } });
+    const again = await addDishes(db, { update: false, processPhoto });
+    expect(again.find((r) => r.slug === "mtsvadi")?.result).toBe("skipped");
+    const forced = await addDishes(db, { update: true, processPhoto });
+    expect(forced.find((r) => r.slug === "mtsvadi")?.result).toBe("skipped");
+    expect(await db.dish.findUnique({ where: { slug: "mtsvadi" } })).toBeNull();
+    expect(await db.dish.count()).toBe(9);
+  });
+
+  it("update restores text but keeps a photo the owner chose", async () => {
+    await addDishes(db, { update: false, processPhoto });
+    const other = await db.media.create({ data: { url: "/media/own.webp", width: 8, height: 8 } });
+    await db.dish.update({ where: { slug: "khinkali" }, data: { mediaId: other.id, name: { ka: "x", en: "Mine", ru: "x" } } });
+    await addDishes(db, { update: true, processPhoto });
+    const d = await db.dish.findUniqueOrThrow({ where: { slug: "khinkali" } });
+    expect(d.mediaId).toBe(other.id);
+    expect((d.name as { en: string }).en).toBe("Khinkali");
+  });
+
+  it("appends a new starting dish after every existing dish", async () => {
+    await addDishes(db, { update: false, processPhoto });
+    await db.dish.delete({ where: { slug: "khinkali" } });
+    const row = await db.setting.findUniqueOrThrow({ where: { key: "restaurantSeededDishes" } });
+    await db.setting.update({ where: { key: "restaurantSeededDishes" }, data: { value: (row.value as string[]).filter((s) => s !== "khinkali") } });
+    const max = (await db.dish.aggregate({ _max: { sortOrder: true } }))._max.sortOrder!;
+    const r = await addDishes(db, { update: false, processPhoto });
+    expect(r.find((x) => x.slug === "khinkali")?.result).toBe("added");
+    expect((await db.dish.findUniqueOrThrow({ where: { slug: "khinkali" } })).sortOrder).toBe(max + 1);
+  });
+
+  it("a plain re-run creates no media, even after a stock photo was deleted from the library", async () => {
+    await addDishes(db, { update: false, processPhoto });
+    await db.dish.update({ where: { slug: "pkhali" }, data: { mediaId: null } });
+    await db.media.deleteMany({ where: { sourceFile: "dishes/pkhali.jpg" } });
+    const before = await db.media.count();
+    await addDishes(db, { update: false, processPhoto });
+    expect(await db.media.count()).toBe(before);
+  });
 });

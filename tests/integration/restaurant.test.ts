@@ -55,6 +55,17 @@ describe("restaurant dishes", () => {
     expect(await db.dish.count()).toBe(2);
   });
 
+  it("editing a dish changes its text, keeps the slug and is logged", async () => {
+    await as("MANAGER");
+    await saveDish({ ok: true }, form({ "name.en": "Pkhali", "description.en": "Vegetable pâté", active: "on" }));
+    const before = await db.dish.findFirstOrThrow();
+    expect((await saveDish({ ok: true }, form({ id: before.id, "name.en": "Spinach pkhali", "description.en": "Spinach and walnut pâté", active: "on" }))).ok).toBe(true);
+    const after = await db.dish.findUniqueOrThrow({ where: { id: before.id } });
+    expect([after.slug, (after.name as { en: string }).en, (after.description as { en: string }).en]).toEqual(["pkhali", "Spinach pkhali", "Spinach and walnut pâté"]);
+    expect(await db.dish.count()).toBe(1);
+    expect(await db.activityLog.count({ where: { action: "dish.update", entityId: before.id } })).toBe(1);
+  });
+
   it("needs a name and a description, and the content permission", async () => {
     await as("MANAGER");
     expect((await saveDish({ ok: true }, form({ "description.en": "No name" }))).ok).toBe(false);
